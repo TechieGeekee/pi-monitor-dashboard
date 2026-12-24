@@ -37,8 +37,8 @@ import { z } from "zod";
 
 const addWebsiteSchema = z.object({
   name: z.string().min(1, "Name is required"),
-  url: z.string().url("Must be a valid URL"),
-  port: z.coerce.number().optional(),
+  url: z.url("Must be a valid URL"),
+  port: z.coerce.number<number>().optional(),
 });
 
 type AddWebsiteForm = z.infer<typeof addWebsiteSchema>;

@@ -17,7 +17,7 @@ import { SiDiscord } from "react-icons/si";
 
 const piConfigSchema = z.object({
   host: z.string().min(1, "Host is required"),
-  port: z.coerce.number().min(1).max(65535).default(22),
+  port: z.coerce.number<number>().min(1).max(65535).default(22),
   username: z.string().min(1, "Username is required"),
   password: z.string().optional(),
   privateKey: z.string().optional(),
@@ -25,12 +25,12 @@ const piConfigSchema = z.object({
 
 const alertSettingsSchema = z.object({
   discordWebhookUrl: z.string().optional(),
-  alertsEnabled: z.boolean().default(false),
-  cpuThreshold: z.number().min(50).max(100).default(90),
-  memoryThreshold: z.number().min(50).max(100).default(85),
-  diskThreshold: z.number().min(50).max(100).default(90),
-  temperatureThreshold: z.number().min(50).max(100).default(75),
-  cooldownMinutes: z.number().min(5).max(120).default(15),
+  alertsEnabled: z.boolean(),
+  cpuThreshold: z.number().min(50).max(100),
+  memoryThreshold: z.number().min(50).max(100),
+  diskThreshold: z.number().min(50).max(100),
+  temperatureThreshold: z.number().min(50).max(100),
+  cooldownMinutes: z.number().min(5).max(120),
 });
 
 type PiConfigForm = z.infer<typeof piConfigSchema>;
@@ -153,7 +153,7 @@ export default function PiSettings() {
     },
   });
 
-  const form = useForm<PiConfigForm>({
+  const form = useForm<z.input<typeof piConfigSchema>, unknown, PiConfigForm>({
     resolver: zodResolver(piConfigSchema),
     defaultValues: {
       host: config?.host || "",
